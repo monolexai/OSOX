@@ -1,0 +1,21 @@
+{
+  "name": "ox",
+  "version": "0.1.63",
+  "description": "OX terminal coding agent interface",
+  "ai_use": "Run ox in a terminal or ox --once <prompt> for one-shot runs. Uses companion ox-runtime on PATH.",
+  "repo": "monolexai/OSOX",
+  "binary_name": "ox",
+  "source": "openclis",
+  "owner": "@openclis",
+  "category": "ai-sessions",
+  "pairs_with": "ox-runtime,monostatus,02",
+  "companions": ["ox-runtime", "monostatus"],
+  "platform_companions": {
+    "darwin-aarch64": ["oxnet"],
+    "linux-x86_64": ["oxnet"]
+  },
+  "homepage": "https://monolex.ai",
+  "source_url": "https://github.com/monolexai/OSOX",
+  "vendor": "Umzikim Inc",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
+}

@@ -1,0 +1,10 @@
+{"record":"client_hello","value":{"type":"hello","version":1}}
+{"record":"server_hello","value":{"type":"hello","version":1,"connectionId":"connection_fixture"}}
+{"record":"hello_error","value":{"type":"hello_error","error":{"code":"version","message":"Unsupported protocol version","details":{"supported":1,"received":2}}}}
+{"record":"hello_error","value":{"type":"hello_error","error":{"code":"invalid_request","message":"Malformed hello"}}}
+{"record":"bootstrap","value":{"type":"bootstrap","bootstrap":{"revision":7,"sessionGeneration":2,"state":{"thinkingLevel":"off","isStreaming":false,"isCompacting":false,"steeringMode":"all","followUpMode":"one-at-a-time","sessionId":"session_fixture","autoCompactionEnabled":true,"messageCount":0,"pendingMessageCount":2},"entries":[],"contextEntries":[],"leafId":null,"cwd":"/tmp/project","steering":["steer"],"followUp":["follow"],"availableModels":[],"availableThinkingLevels":["off"],"commands":[]}}}
+{"record":"request_envelope","value":{"type":"request","id":"req_1","sessionGeneration":2,"request":{"type":"abort"}}}
+{"record":"response_envelope","value":{"type":"response","id":"req_1","sessionGeneration":2,"revision":8,"ok":false,"response":null,"error":{"code":"busy","message":"busy"}}}
+{"record":"event_envelope","value":{"type":"event","connectionId":"connection_fixture","sessionGeneration":2,"revision":9,"event":{"type":"agent_settled"}}}
+{"record":"extended_command","value":{"type":"navigate_tree","entryId":"e1","summarize":true,"customInstructions":"brief","label":"fork"}}
+{"record":"extended_command","value":{"type":"login","provider":"xai","method":"oauth"}}

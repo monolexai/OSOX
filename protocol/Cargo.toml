@@ -1,0 +1,18 @@
+[package]
+name = "ox-protocol"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Canonical messages, events, sessions, RPC records, reducers, and JSONL framing"
+
+[dependencies]
+ox-wire = { path = "../wire" }
+ox-queue = { path = "../queue" }
+canonical-core = { git = "https://github.com/monolexai/canonical-core.git", rev = "5f90cb49002208cfa1b84d9e08ab39a3818a2ac6" }
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

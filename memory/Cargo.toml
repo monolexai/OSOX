@@ -1,0 +1,11 @@
+[package]
+name = "ox-memory"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license.workspace = true
+description = "Small shared quota and fallible owned-buffer core; no external IO or AI state"
+
+[lib]
+name = "ox_memory"
+path = "src/lib.rs"

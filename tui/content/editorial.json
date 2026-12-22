@@ -1,0 +1,59 @@
+{
+  "schema": "ox.editorial.v1",
+  "articles": [
+    {
+      "id": "getting-started",
+      "revision": "1",
+      "products": [
+        "oxv0",
+        "oxv1"
+      ],
+      "locale": "en",
+      "kind": "guide",
+      "title": "Start with a task",
+      "summary": [],
+      "published_at": "2026-10-26",
+      "body": "Describe what you want to do in this workspace.\n\n## Find your way\n\nUse `/model` to choose a model and `?` to see the commands available in this session. Existing sessions can be selected with `/resume` when offered by the host.\n\n## Keep your work\n\nOpening this guide does not send a prompt. Press Esc to return to your conversation."
+    },
+    {
+      "id": "getting-started",
+      "revision": "1",
+      "products": [
+        "oxv0",
+        "oxv1"
+      ],
+      "locale": "ko",
+      "kind": "guide",
+      "title": "하려는 일을 적어주세요",
+      "summary": [],
+      "published_at": "2026-10-26",
+      "body": "이 작업공간에서 하려는 일을 입력하세요.\n\n## 필요한 기능 찾기\n\n`/model`로 모델을 선택하고, `?`로 현재 세션에서 사용할 수 있는 명령을 확인하세요. Host가 제공하는 경우 `/resume`으로 기존 대화를 선택할 수 있습니다.\n\n## 작업 이어가기\n\n이 가이드를 열어도 모델에 메시지를 보내지 않습니다. Esc로 대화에 돌아갑니다."
+    },
+    {
+      "id": "native-delegation",
+      "revision": "1",
+      "products": [
+        "oxv1"
+      ],
+      "locale": "en",
+      "kind": "guide",
+      "title": "Delegate work and read its result",
+      "summary": [],
+      "published_at": "2026-10-26",
+      "body": "Ask the agent to inspect its available capabilities and prepared destinations.\n\nRemote Task uses the native OX connection. Availability depends on the current destination catalog and admitted authority. A guide does not establish a connected peer.\n\nUse Evidence to find prior work and retained results before asking for the same task again."
+    },
+    {
+      "id": "native-delegation",
+      "revision": "1",
+      "products": [
+        "oxv1"
+      ],
+      "locale": "ko",
+      "kind": "guide",
+      "title": "작업을 맡기고 결과를 확인하기",
+      "summary": [],
+      "published_at": "2026-10-26",
+      "body": "에이전트에게 현재 사용 가능한 기능과 준비된 원격 대상을 확인해 달라고 요청하세요.\n\n원격 Task는 OX 네이티브 연결을 사용합니다. 실행 가능 여부는 현재 대상 목록과 허용된 권한에 따라 달라집니다. 이 안내가 보인다고 원격 머신이 연결된 것은 아닙니다.\n\n같은 작업을 다시 맡기기 전에 Evidence로 이전 작업과 저장된 결과를 찾아보세요."
+    }
+  ]
+}
