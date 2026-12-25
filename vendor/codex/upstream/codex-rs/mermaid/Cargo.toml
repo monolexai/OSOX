@@ -1,0 +1,30 @@
+# OX manifest for the unmodified `codex-mermaid` sources of OpenAI Codex
+# rust-v0.164.0-alpha.3 (bd43893f3db678fcb7124296905a65b2dfa9dac0; the crate is
+# identical on main 89461ea6 of 2026-10-19), Apache-2.0 (vendor/codex/LICENSE,
+# vendor/codex/NOTICE).
+#
+# The upstream manifest is kept beside this one as Cargo.toml.orig. It
+# inherits its version, edition, license, dependency requirements and lints
+# from the Codex workspace; inside this workspace those keys would resolve to
+# its own values, so they are written out here with the Codex workspace's
+# values. Codex's workspace lints are clippy-only and are not carried. The
+# sources under src/ and examples/ are byte-for-byte the donor's.
+
+[package]
+name = "codex-mermaid"
+version = "0.164.0-alpha.3"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "codex_mermaid"
+path = "src/lib.rs"
+doctest = false
+
+[dependencies]
+unicode-width = "0.2"
+
+[dev-dependencies]
+insta = "1.46.3"
+pretty_assertions = "1.4.1"

@@ -1,0 +1,291 @@
+[
+  {
+    "op": "project.create",
+    "id": "p",
+    "name": "Monolex 샘플 프로젝트"
+  },
+  {
+    "op": "workspace.register",
+    "id": "mac",
+    "name": "Mac 개발",
+    "source": {
+      "machine": "mac",
+      "owner": "sample",
+      "topology": "native",
+      "native_workspace": "work"
+    }
+  },
+  {
+    "op": "workspace.register",
+    "id": "win",
+    "name": "Windows 개발",
+    "source": {
+      "machine": "windows",
+      "owner": "sample",
+      "topology": "native",
+      "native_workspace": "work"
+    }
+  },
+  {
+    "op": "project.link_workspace",
+    "project": "p",
+    "workspace": "mac"
+  },
+  {
+    "op": "project.link_workspace",
+    "project": "p",
+    "workspace": "win"
+  },
+  {
+    "op": "tab.register",
+    "id": "a",
+    "workspace": "mac",
+    "title": "API 구현",
+    "kind": "terminal"
+  },
+  {
+    "op": "tab.register",
+    "id": "b",
+    "workspace": "mac",
+    "title": "API 검토",
+    "kind": "conversation"
+  },
+  {
+    "op": "tab.register",
+    "id": "c",
+    "workspace": "win",
+    "title": "UI 구현",
+    "kind": "terminal"
+  },
+  {
+    "op": "tab.register",
+    "id": "d",
+    "workspace": "win",
+    "title": "UI 문서",
+    "kind": "document"
+  },
+  {
+    "op": "tab.bind",
+    "id": "a",
+    "binding": {
+      "kind": "pty",
+      "system": "sample",
+      "native_id": "pty-a"
+    }
+  },
+  {
+    "op": "tab.bind",
+    "id": "b",
+    "binding": {
+      "kind": "conversation",
+      "system": "sample",
+      "native_id": "chat-b"
+    }
+  },
+  {
+    "op": "tab.bind",
+    "id": "c",
+    "binding": {
+      "kind": "pty",
+      "system": "sample",
+      "native_id": "pty-c"
+    }
+  },
+  {
+    "op": "tab.bind",
+    "id": "d",
+    "binding": {
+      "kind": "document",
+      "system": "sample",
+      "native_id": "doc-d"
+    }
+  },
+  {
+    "op": "group.create",
+    "id": "dev",
+    "name": "개발"
+  },
+  {
+    "op": "group.create",
+    "id": "api",
+    "name": "API"
+  },
+  {
+    "op": "group.create",
+    "id": "ui",
+    "name": "UI"
+  },
+  {
+    "op": "group.add",
+    "group": "dev",
+    "member": {
+      "kind": "group",
+      "id": "api"
+    }
+  },
+  {
+    "op": "group.add",
+    "group": "dev",
+    "member": {
+      "kind": "group",
+      "id": "ui"
+    }
+  },
+  {
+    "op": "group.add",
+    "group": "api",
+    "member": {
+      "kind": "tab",
+      "id": "a"
+    }
+  },
+  {
+    "op": "group.add",
+    "group": "api",
+    "member": {
+      "kind": "tab",
+      "id": "b"
+    }
+  },
+  {
+    "op": "group.add",
+    "group": "ui",
+    "member": {
+      "kind": "tab",
+      "id": "c"
+    }
+  },
+  {
+    "op": "group.add",
+    "group": "ui",
+    "member": {
+      "kind": "tab",
+      "id": "d"
+    }
+  },
+  {
+    "op": "project.link_group",
+    "project": "p",
+    "group": "dev"
+  },
+  {
+    "op": "tag.create",
+    "id": "urgent",
+    "name": "긴급"
+  },
+  {
+    "op": "tag.create",
+    "id": "review",
+    "name": "검토"
+  },
+  {
+    "op": "tag.create",
+    "id": "backend",
+    "name": "백엔드"
+  },
+  {
+    "op": "tag.create",
+    "id": "frontend",
+    "name": "프론트"
+  },
+  {
+    "op": "tag.attach",
+    "tag": "urgent",
+    "subject": {
+      "kind": "tab",
+      "id": "a"
+    }
+  },
+  {
+    "op": "tag.attach",
+    "tag": "urgent",
+    "subject": {
+      "kind": "tab",
+      "id": "c"
+    }
+  },
+  {
+    "op": "tag.attach",
+    "tag": "review",
+    "subject": {
+      "kind": "tab",
+      "id": "b"
+    }
+  },
+  {
+    "op": "tag.attach",
+    "tag": "review",
+    "subject": {
+      "kind": "tab",
+      "id": "d"
+    }
+  },
+  {
+    "op": "tag.attach",
+    "tag": "backend",
+    "subject": {
+      "kind": "group",
+      "id": "api"
+    }
+  },
+  {
+    "op": "tag.attach",
+    "tag": "frontend",
+    "subject": {
+      "kind": "group",
+      "id": "ui"
+    }
+  },
+  {
+    "op": "relation.link",
+    "parent": {
+      "kind": "workspace",
+      "id": "mac"
+    },
+    "member": {
+      "kind": "group",
+      "id": "api"
+    }
+  },
+  {
+    "op": "relation.link",
+    "parent": {
+      "kind": "workspace",
+      "id": "win"
+    },
+    "member": {
+      "kind": "group",
+      "id": "ui"
+    }
+  },
+  {
+    "op": "view.create",
+    "id": "main",
+    "name": "프로젝트 작업 구조",
+    "selection": {
+      "kind": "project",
+      "id": "p"
+    }
+  },
+  {
+    "op": "view.structure",
+    "view": "main"
+  },
+  {
+    "op": "view.create",
+    "id": "project",
+    "name": "프로젝트 기준",
+    "selection": {
+      "kind": "project",
+      "id": "p"
+    }
+  },
+  {
+    "op": "view.structure",
+    "view": "project"
+  },
+  {
+    "op": "view.activate",
+    "id": "main"
+  }
+]
