@@ -1,0 +1,16 @@
+[package]
+name = "ox-session-markdown"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Markdown document of an OX session's active branch, and the conversation older screens read"
+
+[dependencies]
+chrono = { version = "=0.4.45", default-features = false, features = ["clock"] }
+ox-protocol = { path = "../protocol" }
+serde_json.workspace = true
+
+[lints]
+workspace = true

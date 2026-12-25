@@ -1,0 +1,19 @@
+{
+  "name": "ox",
+  "version": "0.1.93",
+  "description": "OX terminal coding agent interface",
+  "ai_use": "Run ox in a terminal or ox --once <prompt> for one-shot runs; into a pipe it prints only the answer. Uses companion ox-runtime on PATH.",
+  "repo": "monolexai/ox",
+  "binary_name": "ox",
+  "aliases": ["ox-tui"],
+  "source": "openclis",
+  "owner": "@openclis",
+  "category": "ai-sessions",
+  "pairs_with": "ox-runtime,monostatus,02",
+  "companions": ["ox-runtime", "monostatus"],
+  "companions_min": {"ox-runtime": "0.1.138"},
+  "homepage": "https://monolex.ai",
+  "source_url": "https://github.com/monolexai/ox",
+  "vendor": "Umzikim Inc",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
+}
