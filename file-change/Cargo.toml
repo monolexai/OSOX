@@ -1,0 +1,15 @@
+[package]
+name = "ox-file-change"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "What a file tool's result tells the painter about the file it changed, computed one way for every OX runtime."
+
+[dependencies]
+serde_json.workspace = true
+similar = "=2.7.0"
+
+[lints]
+workspace = true

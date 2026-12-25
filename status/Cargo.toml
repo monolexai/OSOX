@@ -1,0 +1,28 @@
+[package]
+name = "ox-status"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Bounded, optional session activity classification; independent of execution and painting"
+publish = false
+
+[[bin]]
+name = "jev-status"
+path = "src/bin/jev-status.rs"
+required-features = ["native"]
+
+[features]
+default = []
+native = ["dep:ureq", "dep:ox-auth", "dep:ox-ai", "dep:ox-protocol"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+ureq = { version = "2.12.1", features = ["json"], optional = true }
+ox-auth = { path = "../auth", optional = true }
+ox-ai = { path = "../ai", features = ["async-transport", "websocket"], optional = true }
+ox-protocol = { path = "../protocol", optional = true }
+
+[lints]
+workspace = true

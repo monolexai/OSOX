@@ -1,0 +1,26 @@
+{"record":"stream_options","value":{"apiKey":"fixture-api-key","env":{"REGION":"fixture-region"},"headers":{"X-Fixture":"yes","X-Remove":null},"timeoutMs":30000,"maxRetries":2,"maxRetryDelayMs":1000,"temperature":0.25,"samplingParams":{"top_p":0.9,"seed":7},"maxTokens":4096,"transport":"websocket-cached","cacheRetention":"long","sessionId":"session_fixture","websocketConnectTimeoutMs":2000,"metadata":{"user_id":"fixture-user"},"toolChoice":"auto","reasoning":"high","deferred":{"window":"1h"},"thinkingBudgets":{"minimal":64,"low":128,"medium":256,"high":512}}}
+{"record":"model_auth","value":{"apiKey":"fixture-api-key","headers":{"Authorization":"Bearer fixture","X-Remove":null},"baseUrl":"https://fixture.invalid/v1"}}
+{"record":"auth_result","value":{"auth":{"apiKey":"fixture-api-key","headers":{"Authorization":"Bearer fixture","X-Remove":null},"baseUrl":"https://fixture.invalid/v1"},"env":{"REGION":"fixture-region"},"source":"Fixture OAuth"}}
+{"record":"credential","value":{"type":"api_key","key":"fixture-api-key","env":{"REGION":"fixture-region"}}}
+{"record":"credential","value":{"type":"oauth","refresh":"fixture-refresh-token","access":"fixture-access-token","expires":1900000000000,"accountId":"fixture-account","baseUrl":"https://fixture.invalid/v1"}}
+{"record":"credential_info","value":{"providerId":"xai","type":"oauth"}}
+{"record":"credential_info","value":{"providerId":"openai","type":"api_key"}}
+{"record":"auth_prompt","value":{"type":"text","message":"Account name","placeholder":"name"}}
+{"record":"auth_prompt","value":{"type":"secret","message":"API key","placeholder":"secret"}}
+{"record":"auth_prompt","value":{"type":"select","message":"Choose account","options":[{"id":"personal","label":"Personal","description":"Fixture account"}]}}
+{"record":"auth_prompt","value":{"type":"manual_code","message":"Paste callback code","placeholder":"code"}}
+{"record":"auth_event","value":{"type":"info","message":"Open the provider page","links":[{"url":"https://fixture.invalid/info","label":"Info"}]}}
+{"record":"auth_event","value":{"type":"auth_url","url":"https://fixture.invalid/authorize","instructions":"Authorize ox"}}
+{"record":"auth_event","value":{"type":"device_code","userCode":"ABCD-EFGH","verificationUri":"https://fixture.invalid/device","intervalSeconds":5,"expiresInSeconds":600}}
+{"record":"auth_event","value":{"type":"progress","message":"Waiting for authentication"}}
+{"record":"auth_prompt_record","value":{"type":"auth_prompt","id":"prompt_0","provider":"fixture","prompt":{"type":"text","message":"Account name","placeholder":"name"}}}
+{"record":"auth_prompt_record","value":{"type":"auth_prompt","id":"prompt_1","provider":"fixture","prompt":{"type":"secret","message":"API key","placeholder":"secret"}}}
+{"record":"auth_prompt_record","value":{"type":"auth_prompt","id":"prompt_2","provider":"fixture","prompt":{"type":"select","message":"Choose account","options":[{"id":"personal","label":"Personal","description":"Fixture account"}]}}}
+{"record":"auth_prompt_record","value":{"type":"auth_prompt","id":"prompt_3","provider":"fixture","prompt":{"type":"manual_code","message":"Paste callback code","placeholder":"code"}}}
+{"record":"auth_event_record","value":{"type":"auth_event","provider":"fixture","event":{"type":"info","message":"Open the provider page","links":[{"url":"https://fixture.invalid/info","label":"Info"}]}}}
+{"record":"auth_event_record","value":{"type":"auth_event","provider":"fixture","event":{"type":"auth_url","url":"https://fixture.invalid/authorize","instructions":"Authorize ox"}}}
+{"record":"auth_event_record","value":{"type":"auth_event","provider":"fixture","event":{"type":"device_code","userCode":"ABCD-EFGH","verificationUri":"https://fixture.invalid/device","intervalSeconds":5,"expiresInSeconds":600}}}
+{"record":"auth_event_record","value":{"type":"auth_event","provider":"fixture","event":{"type":"progress","message":"Waiting for authentication"}}}
+{"record":"auth_response","value":{"type":"auth_response","id":"prompt_0","value":"fixture-response"}}
+{"record":"auth_response","value":{"type":"auth_response","id":"prompt_1","value":"fixture-secret-response"}}
+{"record":"auth_response","value":{"type":"auth_response","id":"prompt_2","cancelled":true}}

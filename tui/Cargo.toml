@@ -1,0 +1,80 @@
+[package]
+name = "ox-tui"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "OX terminal. Spawns ox-runtime rpc; owns input and display."
+publish = false
+
+[[bin]]
+name = "ox"
+path = "src/main.rs"
+
+[[bin]]
+name = "ox-fixture-runtime"
+path = "src/bin/fixture-runtime.rs"
+
+[[bin]]
+name = "ox-work-model-design"
+path = "src/bin/work-model-design.rs"
+required-features = ["work-model-design"]
+
+[features]
+work-model = ["dep:monolex-model-core"]
+work-model-design = ["work-model"]
+
+[dependencies]
+monolex-model-core = { git = "https://github.com/monolexai/monolex-model.git", rev = "069b723bf2783c8b027ef7dbf9ccff78d904f756", optional = true }
+
+lib-ui-package = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+sha2 = "0.10"
+canonical-core = { git = "https://github.com/monolexai/canonical-core.git", rev = "d97c03e046e2fc9fd39d6024a0ef9a7570f1b7e0" }
+base64 = "=0.22.1"
+lz4_flex = { version = "0.13.1", default-features = false, features = ["std", "safe-decode", "safe-encode"] }
+icu_properties = { version = "2.3.0", default-features = false, features = ["compiled_data"] }
+unicode-segmentation = "=1.13.3"
+vte = "=0.15.0"
+zeroize = "1.9.0"
+emojis = "0.9.0"
+lib-terminal-io = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+ox-protocol = { path = "../protocol" }
+ox-session-markdown = { path = "../session-markdown" }
+ox-output = { path = "../output" }
+ox-resources = { path = "../resources" }
+ox-status = { path = "../status" }
+lib-theme = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+lib-presentation-store = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+lib-presentation = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+regex = "1.11.1"
+lib-tui-render = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+lib-atomic-renderer = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+lib-keybinding = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+lib-terminal-path = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+notify = "8.2"
+serde.workspace = true
+serde_json.workspace = true
+syntect = "=5.3.0"
+tempfile = "3.27"
+supports-color = "=3.0.2"
+chrono = { version = "=0.4.45", default-features = false, features = ["clock"] }
+uuid = { version = "1", features = ["v4"] }
+two-face = { version = "=0.5.1", default-features = false, features = ["syntect-default-onig"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.4", features = ["event", "net", "fs", "process", "termios"] }
+nix = { version = "=0.29.0", default-features = false, features = ["signal"] }
+
+[target.'cfg(windows)'.dependencies]
+tokio = { version = "1.54.1", default-features = false, features = ["signal"] }
+
+[lints]
+workspace = true
+
+[build-dependencies]
+serde_json.workspace = true
+
+[dev-dependencies]
+alacritty_terminal = { version = "=0.25.1", default-features = false }
+codex-mermaid = { path = "../vendor/codex/upstream/codex-rs/mermaid" }
+sha2 = "0.10"

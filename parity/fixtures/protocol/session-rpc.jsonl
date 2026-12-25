@@ -1,0 +1,58 @@
+{"record":"session_header","value":{"type":"session","version":3,"id":"session_fixture","timestamp":"2026-09-01T00:00:00.000Z","cwd":"/tmp/project","parentSession":"/tmp/parent.jsonl"}}
+{"record":"session_entry","value":{"type":"message","id":"e1","parentId":null,"timestamp":"2026-09-01T00:00:01.000Z","message":{"role":"user","content":"hello","timestamp":1700000002000}}}
+{"record":"session_entry","value":{"type":"thinking_level_change","id":"e2","parentId":"e1","timestamp":"2026-09-01T00:00:02.000Z","thinkingLevel":"high"}}
+{"record":"session_entry","value":{"type":"model_change","id":"e3","parentId":"e2","timestamp":"2026-09-01T00:00:03.000Z","provider":"xai","modelId":"grok-4.6"}}
+{"record":"session_entry","value":{"type":"compaction","id":"e4","parentId":"e3","timestamp":"2026-09-01T00:00:04.000Z","summary":"summary","firstKeptEntryId":"e3","tokensBefore":1234,"details":{"kind":"fixture"},"fromHook":false}}
+{"record":"session_entry","value":{"type":"branch_summary","id":"e5","parentId":"e2","timestamp":"2026-09-01T00:00:05.000Z","fromId":"e4","summary":"branch","details":{"kind":"branch"},"fromHook":true}}
+{"record":"session_entry","value":{"type":"custom","id":"e6","parentId":"e5","timestamp":"2026-09-01T00:00:06.000Z","customType":"state","data":{"enabled":true}}}
+{"record":"session_entry","value":{"type":"custom_message","id":"e7","parentId":"e6","timestamp":"2026-09-01T00:00:07.000Z","customType":"context","content":[{"type":"text","text":"custom context"}],"details":{"source":"fixture"},"display":false}}
+{"record":"session_entry","value":{"type":"label","id":"e8","parentId":"e7","timestamp":"2026-09-01T00:00:08.000Z","targetId":"e1","label":"start"}}
+{"record":"session_entry","value":{"type":"session_info","id":"e9","parentId":"missing-parent","timestamp":"2026-09-01T00:00:09.000Z","name":"fixture session"}}
+{"record":"rpc_command","value":{"id":"c1","type":"prompt","message":"hello","images":[{"type":"image","data":"aW1hZ2U=","mimeType":"image/png"}],"streamingBehavior":"steer"}}
+{"record":"rpc_command","value":{"id":"c2","type":"steer","message":"steer"}}
+{"record":"rpc_command","value":{"id":"c3","type":"follow_up","message":"follow"}}
+{"record":"rpc_command","value":{"id":"c4","type":"abort"}}
+{"record":"rpc_command","value":{"id":"c5","type":"clear_queue"}}
+{"record":"rpc_command","value":{"id":"c6","type":"new_session","parentSession":"/tmp/parent.jsonl"}}
+{"record":"rpc_command","value":{"id":"c7","type":"get_state"}}
+{"record":"rpc_command","value":{"id":"c8","type":"set_model","provider":"xai","modelId":"grok-4.6"}}
+{"record":"rpc_command","value":{"id":"c9","type":"cycle_model"}}
+{"record":"rpc_command","value":{"id":"c10","type":"get_available_models"}}
+{"record":"rpc_command","value":{"id":"c11","type":"set_thinking_level","level":"high"}}
+{"record":"rpc_command","value":{"id":"c12","type":"cycle_thinking_level"}}
+{"record":"rpc_command","value":{"id":"c13","type":"get_available_thinking_levels"}}
+{"record":"rpc_command","value":{"id":"c14","type":"set_steering_mode","mode":"all"}}
+{"record":"rpc_command","value":{"id":"c15","type":"set_follow_up_mode","mode":"one-at-a-time"}}
+{"record":"rpc_command","value":{"id":"c16","type":"compact","customInstructions":"short"}}
+{"record":"rpc_command","value":{"id":"c17","type":"set_auto_compaction","enabled":true}}
+{"record":"rpc_command","value":{"id":"c18","type":"set_auto_retry","enabled":false}}
+{"record":"rpc_command","value":{"id":"c19","type":"abort_retry"}}
+{"record":"rpc_command","value":{"id":"c20","type":"bash","command":"pwd","excludeFromContext":true}}
+{"record":"rpc_command","value":{"id":"c21","type":"abort_bash"}}
+{"record":"rpc_command","value":{"id":"c22","type":"get_session_stats"}}
+{"record":"rpc_command","value":{"id":"c23","type":"export_html","outputPath":"/tmp/export.html"}}
+{"record":"rpc_command","value":{"id":"c24","type":"switch_session","sessionPath":"/tmp/session.jsonl"}}
+{"record":"rpc_command","value":{"id":"c25","type":"fork","entryId":"e1"}}
+{"record":"rpc_command","value":{"id":"c26","type":"clone"}}
+{"record":"rpc_command","value":{"id":"c27","type":"get_fork_messages"}}
+{"record":"rpc_command","value":{"id":"c28","type":"get_entries","since":"e4"}}
+{"record":"rpc_command","value":{"id":"c29","type":"get_tree"}}
+{"record":"rpc_command","value":{"id":"c30","type":"get_last_assistant_text"}}
+{"record":"rpc_command","value":{"id":"c31","type":"set_session_name","name":"named"}}
+{"record":"rpc_command","value":{"id":"c32","type":"get_messages"}}
+{"record":"rpc_command","value":{"id":"c33","type":"get_commands"}}
+{"record":"rpc_response","value":{"id":"c7","type":"response","command":"get_state","success":true,"data":{"thinkingLevel":"off","isStreaming":false,"isCompacting":false,"steeringMode":"all","followUpMode":"one-at-a-time","sessionFile":"/tmp/session.jsonl","sessionId":"session_fixture","sessionName":"fixture session","autoCompactionEnabled":true,"messageCount":1,"pendingMessageCount":2}}}
+{"record":"rpc_response","value":{"id":"c33","type":"response","command":"get_commands","success":true,"data":{"commands":[{"name":"fixture","description":"Fixture command","source":"skill","sourceInfo":{"path":"/tmp/SKILL.md","source":"local","scope":"project","origin":"top-level"}}]}}}
+{"record":"rpc_response","value":{"id":"bad","type":"response","command":"unknown","success":false,"error":"unsupported"}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u1","method":"select","title":"Select","options":["a","b"],"timeout":1000}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u2","method":"confirm","title":"Confirm","message":"Sure?"}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u3","method":"input","title":"Input","placeholder":"value"}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u4","method":"editor","title":"Editor","prefill":"text"}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u5","method":"notify","message":"Notice","notifyType":"warning"}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u6","method":"setStatus","statusKey":"k","statusText":"working"}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u7","method":"setWidget","widgetKey":"w","widgetLines":["line"],"widgetPlacement":"aboveEditor"}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u8","method":"setTitle","title":"Title"}}
+{"record":"rpc_ui_request","value":{"type":"extension_ui_request","id":"u9","method":"set_editor_text","text":"editor text"}}
+{"record":"rpc_ui_response","value":{"type":"extension_ui_response","id":"u1","value":"a"}}
+{"record":"rpc_ui_response","value":{"type":"extension_ui_response","id":"u2","confirmed":true}}
+{"record":"rpc_ui_response","value":{"type":"extension_ui_response","id":"u3","cancelled":true}}
