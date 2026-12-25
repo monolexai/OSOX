@@ -1,0 +1,36 @@
+[package]
+name = "ox-output"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+description = "Codex output algorithms behind an OX-owned data-only boundary"
+
+[dependencies]
+codex-mermaid = { path = "../vendor/codex/upstream/codex-rs/mermaid" }
+ratatui = { version = "=0.30.2", default-features = false, features = ["unstable-rendered-line-info", "unstable-widget-ref"] }
+pulldown-cmark = { version = "0.10", default-features = false, features = ["html"] }
+textwrap = "0.16"
+unicode-width = "0.2"
+unicode-segmentation = "=1.13.3"
+icu_properties = { version = "2.3.0", default-features = false, features = ["compiled_data"] }
+emojis = "0.9.0"
+url = "2"
+urlencoding = "2"
+regex-lite = "0.1"
+itertools = "0.13"
+tracing = "0.1"
+syntect = "=5.3.0"
+two-face = { version = "=0.5.1", default-features = false, features = ["syntect-default-onig"] }
+diffy = "0.4"
+similar = "=2.7.0"
+pathdiff = "0.2"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+pretty_assertions = "1"
+insta = "1"
+ratatui-macros = "0.7.2"
+tempfile = "3.23.0"
+derive_more = { version = "2", features = ["is_variant"] }
+vt100 = "0.16.2"
