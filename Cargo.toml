@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["ai", "auth", "memory", "protocol", "queue", "resources", "tool-specs", "wire", "tui", "output", "jsonl", "file-change", "status", "session-markdown"]
+exclude = ["vendor/image-webp"]
+default-members = ["ai", "auth", "memory", "protocol", "queue", "resources", "tool-specs", "wire", "file-change"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.89"
+
+[workspace.dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"
+
+[patch.crates-io]
+alacritty_terminal = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }
+vte = { git = "https://github.com/monolexai/presentation-contracts.git", rev = "3db9692b93e17bd5ccd84d354db81fa3027366c0" }

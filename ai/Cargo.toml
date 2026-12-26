@@ -1,0 +1,49 @@
+[package]
+name = "ox-ai"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+description = "HTTP surfaces for the monolex-runtime loop. No catalogs. No Node."
+publish = false
+
+[features]
+default = ["blocking-transport"]
+blocking-transport = []
+async-transport = ["dep:futures-util", "dep:reqwest", "dep:tokio"]
+websocket = ["async-transport", "dep:tokio-tungstenite"]
+
+[lib]
+name = "ox_ai"
+path = "src/lib.rs"
+
+[[bin]]
+name = "monolex-ai"
+path = "src/cli.rs"
+
+[dependencies]
+ox-memory = { path = "../memory" }
+ox-auth = { path = "../auth" }
+ox-protocol = { path = "../protocol" }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+base64 = "=0.22.1"
+bytes = "1"
+image = { version = "0.25.8", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+ox-bounded-webp = { package = "image-webp", path = "../vendor/image-webp" }
+ureq = { version = "2.12", features = ["json", "native-tls"] }
+hmac = "0.12"
+sha2 = "0.10"
+crc32fast = "1.4"
+jsonwebtoken = "9"
+regex = "1"
+uuid = { version = "1", features = ["v4"] }
+futures-util = { version = "0.3", features = ["sink"], optional = true }
+reqwest = { version = "0.12.23", default-features = false, features = ["rustls-tls", "json", "stream"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"], optional = true }
+tokio-tungstenite = { version = "=0.30.0", features = ["rustls-tls-webpki-roots"], optional = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+ox-auth = { path = "../auth", features = ["test-support"] }

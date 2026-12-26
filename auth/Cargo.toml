@@ -1,0 +1,57 @@
+[package]
+name = "ox-auth"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+description = "Authentication owner for OX runtime."
+publish = false
+
+[lib]
+name = "ox_auth"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ox-auth"
+path = "src/main.rs"
+
+[features]
+test-support = []
+
+[dependencies]
+base64 = "=0.22.1"
+getrandom = "0.2"
+quick-xml = "0.42"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+time = { version = "0.3.55", features = ["formatting", "parsing"] }
+ureq = { version = "2.12", features = ["json", "proxy-from-env"] }
+url = "2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "=3.6.3", default-features = false, features = ["apple-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "=3.6.3", default-features = false, features = ["sync-secret-service", "crypto-rust"] }
+
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+ureq = { version = "2.12", features = ["native-tls"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "=3.6.3", default-features = false, features = ["windows-native"] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Credentials",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_System_Console",
+] }
+
+[dev-dependencies]
+ox-protocol = { path = "../protocol" }
